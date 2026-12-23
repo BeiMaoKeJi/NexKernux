@@ -2,49 +2,60 @@
 
 # NexKernux
 
-**仅依靠剥离后的 Linux 内核镜像，完成内核补丁与挂钩**
+**Patch and hook the Android kernel with a stripped image. No source. No modules. No UI.**
 
-[![Org](https://img.shields.io/badge/SIS%E5%B7%A5%E4%BD%9C%E5%AE%A4-BeiMaoKeJi-blue.svg)](https://github.com/BeiMaoKeJi)
-[![Platform](https://img.shields.io/badge/Platform-Android%20%2F%20Linux-green.svg)](#)
+[![Platform](https://img.shields.io/badge/Arch-ARM64-green.svg)](#)
 [![License](https://img.shields.io/badge/License-GPL--3.0-orange.svg?logo=gnu)](LICENSE)
+[![Org](https://img.shields.io/badge/SIS%E5%B7%A5%E4%BD%9C%E5%AE%A4-BeiMaoKeJi-blue.svg)](https://github.com/BeiMaoKeJi)
+
+**[中文](#zh) | [English](#en)**
 
 </div>
 
 ---
 
-## 简介
+<a id="zh"></a>
 
-NexKernux 只拿一份**剥离（stripped）后的内核镜像**，就能完成补丁与挂钩——不需要源码，不需要 `vmlinux` 符号表，不依赖内核编译产物。
+## 中文
 
-> 本项目由 **豆包智能体 + DeepSeek** 协同完成开发。
+[↑ English](#en)
 
-## 能力
+NexKernux 只吃一份剥离后的内核镜像，完成符号解析、镜像修补与代码挂钩。没有内核源码，没有 `vmlinux`，没有编译产物。
 
 | 能力 | 说明 |
 |---|---|
-| 无源码符号解析 | 从 `Image` / `Image.gz` / `boot.img` 中恢复函数边界、字符串引用与结构体偏移，重建可用符号集 |
-| 静态镜像修补 | 直接改写镜像字节，延迟到启动后执行；支持指令替换与跳板植入 |
-| 运行时代码注入 | 在不破坏原有控制流的前提下把代码搬进内核空间 |
-| inline-hook | 函数头改写跳转，保存原指令并在 trampoline 中补执行，保留返回路径 |
-| syscall-table-hook | 定位系统调用表，按调用号替换处理函数，支持按进程/条件放行 |
-| 底层操作原语 | 内存读写、页表与权限位处理、符号重定位，供上层直接调用 |
+| 无源码符号解析 | 从 `Image` / `Image.gz` / `boot.img` 恢复函数边界、字符串引用与结构体偏移 |
+| 静态镜像修补 | 直接改写镜像字节，指令替换与跳板植入 |
+| 运行时代码注入 | 内核空间承载任意代码，不打断原有控制流 |
+| inline hook | 函数头跳转改写，trampoline 补执行原指令 |
+| syscall hook | 定位系统调用表，按调用号替换处理函数 |
 
-## 定位
+NexKernux 是基座。它不含 SU 授权、权限弹窗、模块管理与用户界面——这些在 [RinUx](https://github.com/BeiMaoKeJi/RinUx) 里。
 
-NexKernux 只做**内核层原语**：解析、修补、挂钩。它不提供 App 界面、不下发模块、不管 SU 授权。
+### 许可
 
-- 需要权限管理、模块与 SU 管控 → 用 [RinUx](https://github.com/BeiMaoKeJi/RinUx)
+GPL-3.0 · ARM64
 
-## 使用前提
+---
 
-- 目标内核镜像可由你自行获取，并已确认架构（`arm64` / `arm`）
-- 关闭或绕过内核完整性校验、`KNOX` / `dm-verity` 等验证链
-- 需要有对应机型的分区布局与刷入手段
+<a id="en"></a>
 
-## 状态
+## English
 
-早期阶段，接口与文档持续补充中。
+[↑ 中文](#zh)
 
-## 许可
+NexKernux works on a stripped kernel image alone: symbol resolution, image patching, code hooking. No kernel source, no `vmlinux`, no build artifacts.
 
-GPL-3.0 © SIS 工作室 · [BeiMaoKeJi](https://github.com/BeiMaoKeJi)
+| Capability | Description |
+|---|---|
+| Source-less symbol resolution | Recovers function bounds, string references and struct offsets from `Image` / `Image.gz` / `boot.img` |
+| Static image patching | Rewrites image bytes directly; instruction replacement and trampoline injection |
+| Runtime code injection | Carries arbitrary code in kernel space without breaking existing control flow |
+| Inline hook | Rewrites the function prologue; a trampoline re-executes the original instructions |
+| Syscall hook | Locates the syscall table and replaces handlers by call number |
+
+NexKernux is the base layer. It ships no SU authorization, permission prompts, module management or UI — those live in [RinUx](https://github.com/BeiMaoKeJi/RinUx).
+
+### License
+
+GPL-3.0 · ARM64
