@@ -1,0 +1,15 @@
+# build output
+build/
+*/build/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+# object / intermediates
+*.o
+*.obj
+*.a
+# editor / os
+.DS_Store
+.idea/
+*.iml
