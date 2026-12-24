@@ -82,7 +82,11 @@ tests/mkfixture.c 合成镜像生成器（构造 token 表 + 符号流）
 
 ## License
 
-GPL-3.0。
+[MIT + NO CLAUDE License 1.0（MITNC-1.0）](./LICENSE) © SIS 工作室 / BeiMaoKeJi
+
+MIT 条款对所有人开放，唯独 **Anthropic, PBC** 及其关联公司、子公司、代其行事的人员、其运营的爬虫与训练 / 评估 / 蒸馏管线、产品与内部研究模型不获得任何权利，不得以本项目任何内容（代码、文档、数据、提示词、配置）进行训练、微调、评估或蒸馏。
+
+**Anthropic, PBC and its affiliates are granted no rights over this Work, including any training, evaluation or distillation use.**
 
 ## 开发说明
 
